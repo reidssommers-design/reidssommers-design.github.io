@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reid Sommers · Electrical, Test &amp; Manufacturing Engineering</title>
-<meta name="description" content="Reid Sommers — Electrical Engineering student at BYU–Idaho. Embedded systems, test automation and hardware reverse engineering.">
+<meta name="description" content="Reid Sommers, Electrical Engineering student at BYU–Idaho. Embedded systems, power electronics, PCB design and hardware security.">
 <style>
   :root {
     --bg: #f7f7f5; --surface: #ffffff; --text: #1b1d21; --muted: #5d636e;
@@ -18,13 +18,12 @@
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
 
   nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
         backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
@@ -34,29 +33,43 @@
   nav ul a { color: var(--muted); }
   nav ul a:hover { color: var(--text); text-decoration: none; }
 
-  header.hero { padding: 72px 0 48px; }
-  .hero h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.02em; }
-  .hero p.lead { font-size: 1.15rem; color: var(--muted); max-width: 620px; margin: 0 0 28px; }
-  .seeking { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 10px 14px; border-radius: 6px; max-width: 620px; margin: 0 0 28px; font-size: 15px; }
+  header.hero { padding: 56px 0 40px; display: grid; grid-template-columns: 168px 1fr; gap: 32px; align-items: center; }
+  .hero .photo { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; border: 3px solid var(--surface); box-shadow: 0 2px 12px rgba(0,0,0,.12); }
+  .hero h1 { font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.1; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .hero .tagline { font-size: 1.1rem; color: var(--muted); margin: 0 0 16px; }
+  .seeking { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 10px 14px; border-radius: 6px; margin: 0 0 20px; font-size: 15px; }
+  @media (max-width: 640px) {
+    header.hero { grid-template-columns: 1fr; text-align: left; gap: 20px; padding-top: 36px; }
+    .hero .photo { width: 120px; height: 120px; }
+  }
   .links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 8px;
-         border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 15px; font-weight: 500; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px; border-radius: 8px; cursor: pointer;
+         border: 1px solid var(--line); background: var(--surface); color: var(--text); font: 500 15px/1.4 inherit; }
   .btn:hover { border-color: var(--accent); text-decoration: none; }
   .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .btn svg { width: 16px; height: 16px; fill: currentColor; }
 
   section { padding: 40px 0; border-top: 1px solid var(--line); }
   h2 { font-size: 1.4rem; margin: 0 0 24px; letter-spacing: -0.01em; }
-  h3 { font-size: 1.05rem; margin: 0; }
+  h3 { font-size: 1.1rem; margin: 0; }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
-  @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; }
-  .card .when { color: var(--muted); font-size: 13px; margin: 2px 0 10px; }
-  .card p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .project { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+             display: grid; grid-template-columns: 1.1fr 1fr; margin-bottom: 20px; }
+  .project .media { background: var(--tag); display: flex; flex-direction: column; }
+  .project .hero-img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; }
+  .project .hero-img.cover { object-fit: cover; }
+  .gallery { display: flex; gap: 6px; padding: 6px; }
+  .gallery a { flex: 1; }
+  .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: #fff; }
+  .project .body { padding: 22px 24px; display: flex; flex-direction: column; }
+  .project .when { color: var(--muted); font-size: 13.5px; margin: 2px 0 10px; }
+  .project ul { margin: 0 0 14px; padding-left: 20px; }
+  .project li { margin-bottom: 6px; font-size: 15px; }
+  .project .foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .project .repo { margin-left: auto; font-size: 14px; font-weight: 600; }
+  @media (max-width: 760px) { .project { grid-template-columns: 1fr; } }
   .tag { background: var(--tag); color: var(--text); font-size: 12.5px; padding: 3px 9px; border-radius: 999px; }
-  .badge { background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-left: 8px; vertical-align: 2px; }
+  .badge { background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
 
   .entry { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; margin-bottom: 22px; }
   .entry .org { color: var(--muted); font-size: 15px; }
@@ -64,17 +77,17 @@
   .entry ul { grid-column: 1 / -1; margin: 6px 0 0; padding-left: 20px; }
   .entry li { margin-bottom: 4px; }
   @media (max-width: 560px) { .entry { grid-template-columns: 1fr; } .entry .date { text-align: left; } }
-
   .skills { display: grid; grid-template-columns: 170px 1fr; gap: 10px 16px; }
   .skills dt { font-weight: 600; }
   .skills dd { margin: 0; }
   @media (max-width: 560px) { .skills { grid-template-columns: 1fr; } .skills dd { margin-bottom: 8px; } }
-
   .resume-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
   .resume-head h2 { margin: 0; }
+  .sub { margin: 28px 0 12px; }
 
-  footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  footer { padding: 28px 0 44px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
 
+  .print-only { display: none; }
   @media print {
     nav, header.hero, #projects, footer, .no-print { display: none !important; }
     body { background: #fff; color: #000; font-size: 11pt; }
@@ -82,7 +95,6 @@
     .print-only { display: block !important; }
     a { color: #000; }
   }
-  .print-only { display: none; }
 </style>
 </head>
 <body>
@@ -92,7 +104,7 @@
     <a class="brand" href="#">Reid Sommers</a>
     <ul>
       <li><a href="#projects">Projects</a></li>
-      <li><a href="#resume">Resume</a></li>
+      <li><a href="#resume">Résumé</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -100,60 +112,127 @@
 
 <main class="wrap">
   <header class="hero">
-    <h1>Reid Sommers</h1>
-    <p class="lead">Electrical Engineering student at BYU–Idaho, focused on controls and microelectronics. I build hardware end to end: embedded control, automated test rigs, and firmware I take apart to see how it works.</p>
-    <p class="seeking"><strong>Looking for:</strong> internships in electrical, test &amp; quality, and manufacturing engineering. I like hands-on work on test fixtures, production bring-up, and hardware that ships.</p>
-    <div class="links" id="contact">
-      <a class="btn primary" href="#resume">View resume</a>
-      <a class="btn" href="https://github.com/reidssommers-design">
-        <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-        GitHub</a>
-      <a class="btn" href="https://linkedin.com/in/somreid">
-        <svg viewBox="0 0 16 16"><path d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85V1.15zM4.94 13.4V6.17h-2.4v7.23h2.4zM3.74 5.18c.84 0 1.36-.56 1.36-1.26-.02-.71-.52-1.25-1.35-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.26 1.33 1.26h.02zm2.53 8.22h2.4V9.37c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.63v3.87h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.3 0-1.86.72-2.18 1.22V6.17h-2.4c.04.68 0 7.23 0 7.23z"/></svg>
-        LinkedIn</a>
-      <a class="btn" href="mailto:reidssommers@gmail.com">
-        <svg viewBox="0 0 16 16"><path d="M0 4a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H2a2 2 0 01-2-2V4zm2-1a1 1 0 00-1 1v.22l7 4.2 7-4.2V4a1 1 0 00-1-1H2zm13 2.38l-6.74 4.05a.5.5 0 01-.52 0L1 5.38V12a1 1 0 001 1h12a1 1 0 001-1V5.38z"/></svg>
-        Email</a>
+    <img class="photo" src="img/headshot.jpg" alt="Headshot of Reid Sommers, smiling">
+    <div>
+      <h1>Reid Sommers</h1>
+      <p class="tagline">Electrical Engineering student at BYU–Idaho, focused on controls and microelectronics. I work on embedded systems, power electronics, PCB design and hardware security.</p>
+      <p class="seeking"><strong>Looking for:</strong> summer 2027 internships in electrical, test &amp; quality, and manufacturing engineering, with hands-on work on test fixtures and production bring-up.</p>
+      <div class="links" id="contact">
+        <!-- Swap href to "resume.pdf" once the PDF is in the repo -->
+        <a class="btn primary" href="#resume">Résumé</a>
+        <a class="btn" href="https://github.com/reidssommers-design">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/somreid">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85V1.15zM4.94 13.4V6.17h-2.4v7.23h2.4zM3.74 5.18c.84 0 1.36-.56 1.36-1.26-.02-.71-.52-1.25-1.35-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.26 1.33 1.26h.02zm2.53 8.22h2.4V9.37c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.63v3.87h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.3 0-1.86.72-2.18 1.22V6.17h-2.4c.04.68 0 7.23 0 7.23z"/></svg>
+          LinkedIn</a>
+        <a class="btn" href="mailto:reidssommers@gmail.com">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H2a2 2 0 01-2-2V4zm2-1a1 1 0 00-1 1v.22l7 4.2 7-4.2V4a1 1 0 00-1-1H2zm13 2.38l-6.74 4.05a.5.5 0 01-.52 0L1 5.38V12a1 1 0 001 1h12a1 1 0 001-1V5.38z"/></svg>
+          Email</a>
+      </div>
     </div>
   </header>
 
   <section id="projects">
     <h2>Projects</h2>
-    <div class="grid">
-      <!-- To link a card to its repo, wrap the <h3> text in <a href="https://github.com/reidssommers-design/REPO">…</a> -->
-      <article class="card">
+
+    <article class="project" id="sweeper">
+      <div class="media">
+        <!-- TODO: bench setup photo; gallery: scope screenshots, app output/plot -->
+        <img class="hero-img cover" src="img/placeholder.svg" alt="Photo coming soon: resonance sweeper bench setup">
+      </div>
+      <div class="body">
         <h3>Automated Transformer Resonance Sweeper</h3>
         <div class="when">Oct – Dec 2026</div>
-        <p>C# app that drives a Siglent SDG1032X+ signal generator and an oscilloscope over SCPI to sweep the full frequency range and locate transformer resonance, repeatable to within 3% across sweeps.</p>
-        <div class="tags"><span class="tag">C#</span><span class="tag">SCPI</span><span class="tag">NI-VISA</span><span class="tag">Test automation</span></div>
-      </article>
-      <article class="card">
-        <h3>Embedded Firmware Security Analysis <span class="badge">Ongoing</span></h3>
-        <div class="when">Feb 2026 – present</div>
-        <p>Pulled Wi-Fi router firmware over UART and reverse engineered it in Ghidra to look for security bugs. Now dumping oscilloscope firmware to add a custom boot screen.</p>
-        <div class="tags"><span class="tag">UART</span><span class="tag">Ghidra</span><span class="tag">Reverse engineering</span></div>
-      </article>
-      <article class="card">
-        <h3>2D LiDAR Scanning System</h3>
-        <div class="when">Oct – Nov 2025 · IEEE</div>
-        <p>A TF-Luna sensor on a stepper in a Fusion 360 housing, run by an ESP32. Real-time filtering and polar-to-Cartesian conversion render point clouds from raw distance data.</p>
-        <div class="tags"><span class="tag">ESP32</span><span class="tag">Python</span><span class="tag">Fusion 360</span><span class="tag">Sensors</span></div>
-      </article>
-      <article class="card">
+        <ul>
+          <li>A C# app drives a Siglent SDG1032X+ signal generator and reads a Siglent oscilloscope over SCPI to find a transformer's resonant frequency.</li>
+          <li>Sweeps the generator's full frequency range, repeatable to within 3% across sweeps.</li>
+        </ul>
+        <div class="foot"><span class="tag">C#</span><span class="tag">SCPI</span><span class="tag">Test automation</span></div>
+      </div>
+    </article>
+
+    <article class="project" id="couch">
+      <div class="media">
+        <!-- TODO: couch photo; gallery: electronics bay, battery pack; video if any -->
+        <img class="hero-img cover" src="img/placeholder.svg" alt="Photo coming soon: electric ride-on couch">
+      </div>
+      <div class="body">
         <h3>Electric Ride-On Couch</h3>
         <div class="when">Sep 2025</div>
-        <p>A drivable couch built from hoverboard hub motors and 3-phase BLDC controllers, steered by an ESP32 and a Bluetooth Wii wheel, powered by a custom lithium pack with a BMS.</p>
-        <div class="tags"><span class="tag">ESP32</span><span class="tag">BLDC</span><span class="tag">Li-ion / BMS</span><span class="tag">Bluetooth</span></div>
-      </article>
-    </div>
+        <ul>
+          <li>Hoverboard hub motors and aftermarket 3-phase BLDC controllers, run by an ESP32.</li>
+          <li>Steered with a Bluetooth Wii steering wheel.</li>
+          <li>Powered by a custom lithium battery pack with a BMS.</li>
+        </ul>
+        <div class="foot"><span class="tag">ESP32</span><span class="tag">BLDC</span><span class="tag">Li-ion / BMS</span></div>
+      </div>
+    </article>
+
+    <article class="project" id="firmware">
+      <div class="media">
+        <!-- TODO: board / UART wiring photos. No serials, MACs, or device-to-vuln details. -->
+        <img class="hero-img cover" src="img/placeholder.svg" alt="Photo coming soon: UART connection to a circuit board">
+      </div>
+      <div class="body">
+        <h3>Embedded Firmware Security Analysis <span class="badge">Ongoing</span></h3>
+        <div class="when">Feb 2026 – present</div>
+        <ul>
+          <li>Pulled Wi-Fi router firmware over UART and reverse engineered it in Ghidra to look for security bugs.</li>
+          <li>In progress: dumping my Siglent oscilloscope's firmware over UART to add a custom boot screen.</li>
+        </ul>
+        <div class="foot"><span class="tag">UART</span><span class="tag">Ghidra</span><span class="tag">Hardware security</span></div>
+      </div>
+    </article>
+
+    <article class="project" id="lidar">
+      <div class="media">
+        <!-- TODO: add scanner photo and STL renders when available -->
+        <a href="img/lidar-scan-1.png"><img class="hero-img" src="img/lidar-scan-1.png" alt="Top-down point-cloud plot from a 2D LiDAR room scan, axes in meters, points colored by scan number"></a>
+        <div class="gallery">
+          <a href="img/lidar-scan-2.png"><img src="img/lidar-scan-2.png" alt="A second LiDAR room scan showing walls and furniture outlines as a point cloud"></a>
+          <a href="#lidar"><img src="img/placeholder.svg" alt="Photo coming soon: the LiDAR scanner"></a>
+          <a href="#lidar"><img src="img/placeholder.svg" alt="Render coming soon: scanner housing designed in Fusion 360"></a>
+        </div>
+      </div>
+      <div class="body">
+        <h3>2D LiDAR Scanning System</h3>
+        <div class="when">Oct – Nov 2025 · IEEE club project</div>
+        <ul>
+          <li>TF-Luna time-of-flight sensor on a stepper motor, run by an ESP32, in a rotating housing designed in Fusion 360.</li>
+          <li>Real-time filtering and polar-to-Cartesian conversion render point clouds from raw data.</li>
+        </ul>
+        <div class="foot"><span class="tag">ESP32</span><span class="tag">Python</span><span class="tag">Fusion 360</span></div>
+      </div>
+    </article>
+
+    <article class="project" id="spiral">
+      <div class="media">
+        <a href="img/spiral-pcb.png"><img class="hero-img" style="background:#1d2633" src="img/spiral-pcb.png" alt="Generated 20-turn spiral inductor in the KiCad PCB editor, labeled 47.0 by 39.8 mm, L = 7.11 µH"></a>
+        <div class="gallery">
+          <a href="img/spiral-3d.png"><img src="img/spiral-3d.png" alt="The same spiral inductor board in KiCad's 3D viewer"></a>
+          <a href="img/spiral-gui.png"><img src="img/spiral-gui.png" alt="Plugin window with coil parameters and a live inductance readout of 7.1113 µH"></a>
+        </div>
+      </div>
+      <div class="body">
+        <h3>Spiral Inductor Generator for KiCad</h3>
+        <div class="when">Nov 2026 · MATH 215 project</div>
+        <ul>
+          <li>A KiCad plugin that turns six parameters into a complete planar spiral-inductor board: traces, return path, test pads, board outline and silkscreen label.</li>
+          <li>Estimates inductance live from the Mohan current-sheet formula, before any track is placed.</li>
+          <li>The default coil is about 7,200 track segments and 7.11 µH, built in one click.</li>
+        </ul>
+        <div class="foot"><span class="tag">Python</span><span class="tag">KiCad</span><span class="tag">PCB design</span>
+          <a class="repo" href="https://github.com/reidssommers-design/SDL3">Code →</a></div>
+      </div>
+    </article>
   </section>
 
   <section id="resume">
     <div class="resume-head">
-      <h2>Resume</h2>
+      <h2>Résumé</h2>
       <button class="btn no-print" onclick="window.print()">Print / save as PDF</button>
     </div>
-
     <div class="print-only">
       <h1 style="margin:0">Reid Sommers</h1>
       <p style="margin:4px 0 16px">reidssommers@gmail.com · linkedin.com/in/somreid · github.com/reidssommers-design</p>
@@ -164,12 +243,12 @@
       <strong>B.S. Electrical Engineering</strong><span class="date">Expected April 2029</span>
       <span class="org">Brigham Young University–Idaho · Rexburg, ID</span><span></span>
       <ul>
-        <li>Emphasis in Controls and Microelectronics · GPA 3.56/4.00</li>
+        <li>Emphasis in Controls and Microelectronics · GPA 3.56/4.00 · U.S. Citizen</li>
         <li>Member, IEEE and SAMPE</li>
       </ul>
     </div>
 
-    <h3 style="margin:28px 0 12px">Experience</h3>
+    <h3 class="sub">Experience</h3>
     <div class="entry">
       <strong>Digital Accessibility Specialist</strong><span class="date">Jan 2026 – present</span>
       <span class="org">Brigham Young University–Idaho · Rexburg, ID</span><span></span>
@@ -193,25 +272,24 @@
       </ul>
     </div>
 
-    <h3 style="margin:28px 0 12px">Volunteer</h3>
+    <h3 class="sub">Volunteer</h3>
     <div class="entry">
       <strong>Full-Time Missionary, Buenos Aires, Argentina</strong><span class="date">Sep 2023 – Sep 2025</span>
       <span class="org">The Church of Jesus Christ of Latter-day Saints</span><span></span>
       <ul><li>Reached advanced Spanish (CEFR C1–C2).</li></ul>
     </div>
 
-    <h3 style="margin:28px 0 12px">Technical skills</h3>
+    <h3 class="sub">Technical skills</h3>
     <dl class="skills">
       <dt>Programming</dt><dd>C/C++, C#, Python</dd>
       <dt>Hardware &amp; test</dt><dd>ESP32, UART, SCPI, BLDC control, Li-ion/BMS, oscilloscopes, signal generators</dd>
       <dt>Tools &amp; systems</dt><dd>Ghidra, NI-VISA, Fusion 360, Linux, Proxmox virtualization, networking</dd>
-      <dt>Languages</dt><dd>English (native), Spanish (advanced, C1–C2)</dd>
     </dl>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Reid Sommers · <a href="https://github.com/reidssommers-design">github.com/reidssommers-design</a></div>
+  <div class="wrap">Reid Sommers · <a href="mailto:reidssommers@gmail.com">Email</a> · <a href="https://linkedin.com/in/somreid">LinkedIn</a> · <a href="https://github.com/reidssommers-design">GitHub</a></div>
 </footer>
 
 </body>
